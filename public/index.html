@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="__LOCAL_CSRF__">
+<title>GPT PDF 阅读助手</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/math/katex.min.css">
+<script defer src="/foxit.umd.min.js"></script><script defer src="/markdown-it.min.js"></script>
+<script defer src="/math/katex.min.js"></script><script defer src="/math/contrib/auto-render.min.js"></script>
+<script defer src="/reader-core.js"></script><script defer src="/reader.js"></script>
+</head><body>
+<header><strong>GPT 阅读助手</strong><small>Foxit · v0.3</small></header>
+<section class="section"><div class="row"><span id="connection" class="hint grow">检查账号状态…</span><span id="plan" class="badge hidden">Using ChatGPT plan</span></div>
+<div class="row" style="margin-top:8px"><button id="login" class="primary">Continue with ChatGPT</button><button id="cancelLogin" class="hidden">取消登录</button><button id="logout" class="hidden">退出账号</button><button id="usage">管理额度</button></div><div id="loginStatus" class="status" role="status"></div>
+<label for="model">模型</label><select id="model" disabled><option>登录后加载模型</option></select></section>
+<section class="section"><div class="labelrow"><label>引用 PDF 内容 <span id="refCount" class="hint">0 处</span></label><button id="clearQuote">清空引用</button></div>
+<div class="row"><button id="capture" class="primary">引用选中文本</button><button id="snapshot">框选公式/图表</button><button id="clipboard" class="hidden">导入快照</button><button id="attachBtn">添加图片</button><input type="file" accept="image/png,image/jpeg,image/webp" id="file" class="hidden" multiple></div>
+<div id="foxitStatus" class="status" role="status">连接福昕…</div><div id="snapshotHelp" class="snapshot-help hidden">在 PDF 页面拖出矩形，福昕将复制该区域。点击「导入快照」或点这里后 Ctrl+V。<button id="cancelSnapshot">取消</button></div>
+<div id="refs" class="refs"></div>
+<details><summary class="hint">手动添加文本引用</summary><textarea id="quote" placeholder="粘贴文本；也支持在此按 Ctrl+V 粘贴截图。"></textarea><button id="addManual">添加文本</button></details>
+<div class="hint">可连续添加多个页面的文字和图片；发送前预览。点击页码返回对应 PDF 页。</div></section>
+<section class="section"><div class="row"><strong class="grow">独立对话 · 按 PDF 保存</strong><button id="legacy" class="hidden">旧版对话</button><button id="reset">新对话</button></div><div id="document" class="doc-label" title="">正在识别 PDF…</div><div id="storageStatus" class="status" role="status"></div><details id="storagePanel" class="storage-panel"><summary>历史存储管理</summary><div class="row"><strong id="storageTotal" class="grow">点击查看占用</strong><button id="refreshStorage">刷新</button></div><div id="storageList" class="storage-list"></div><div id="storageNotice" class="status" role="status"></div><p class="hint">统计为本地历史数据估算（含编码及重复保存的图片数据），不代表实际磁盘文件大小。清理只处理历史图片，文字、问答和引用位置不变；数据库空间可能稍后才被回收。旧版对话单独保留。</p></details></section>
+<main id="messages" aria-live="polite"><div class="empty">引用一段 PDF，问问这个公式为什么成立。</div></main>
+<section class="section bar"><label for="question">请输入问题</label><textarea id="question" placeholder="请详细解释这个公式、推导过程与适用条件。"></textarea>
+<div class="row"><button id="send" class="primary grow" disabled>发送</button><button id="stop" disabled>停止</button></div><div id="requestStatus" class="status" role="status"></div>
+<div id="privacy">只发送你预览并主动提交的引用、问题及当前 PDF 对话上下文。不上传整份 PDF；不会调用额外付费 API。</div></section><footer>独立会话，不读取 ChatGPT 项目历史 · 个人非商业使用</footer>
+</body></html>

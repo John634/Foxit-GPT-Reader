@@ -1,0 +1,19 @@
+Foxit GPT Reader — application source license (noncommercial)
+
+Copyright (c) 2026 Foxit GPT Reader contributors.
+
+Permission is granted, free of charge, to use, copy, modify, and redistribute
+the independently authored application files in this repository for personal
+learning, experimentation, and other noncommercial development, provided this
+notice accompanies redistributed copies. No commercial-use rights are granted.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE,
+TO THE EXTENT PERMITTED BY LAW.
+
+This license applies only to independently authored application files. The
+vendored Sign-in with ChatGPT DevKit and all its modifications are governed
+by the separate vendor/siwc-local/LICENSE. No additional restrictions are
+imposed on rights granted by that license. Other third-party components retain
+their respective terms.

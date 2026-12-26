@@ -1,0 +1,66 @@
+{
+  "author": "Foxit GPT Reader contributors",
+  "copyright": "Personal noncommercial use",
+  "description": "引用 PDF 内容并以 ChatGPT 账号独立对话",
+  "icon": "./img/gpt32.png",
+  "id": "FoxitGPTReader",
+  "manifest_version": 1,
+  "name": "GPT Reader",
+  "title": "GPT 阅读助手",
+  "friendly_name": "GPT 阅读助手",
+  "domain": "127.0.0.1",
+  "ribbon": [
+    {
+      "customTab": {
+        "groups": [
+          {
+            "controls": [
+              {
+                "control": {
+                  "action": {
+                    "functionname": "showPanel",
+                    "type": "DoModelDialog",
+                    "url": "http://127.0.0.1:17837/"
+                  },
+                  "enable": true,
+                  "icon": "./img/gpt16.png;./img/gpt32.png;",
+                  "id": "BtnGPTReader",
+                  "title": "GPT 阅读助手",
+                  "description": "打开 GPT 阅读侧栏",
+                  "tooltip": "引用 PDF 并提问",
+                  "type": "Button"
+                }
+              }
+            ],
+            "id": "GPTReaderGroup",
+            "label": "GPT 阅读助手"
+          }
+        ],
+        "id": "GPTReaderTab",
+        "label": "GPT 阅读"
+      }
+    }
+  ],
+  "signcode": "",
+  "version": "0.3.0",
+  "resources": {
+    "zh-CN": {
+      "extCopyright": "个人非商业使用",
+      "extDescription": "引用 PDF 内容向 GPT 提问",
+      "PanelTitle": "GPT 阅读助手",
+      "PanelTip": "阅读 PDF 并提问",
+      "ControlActionTitle": "GPT 阅读助手",
+      "ButtonTitle": "GPT 阅读助手",
+      "ButtonTip": "打开 GPT 侧栏"
+    },
+    "en-US": {
+      "extCopyright": "Personal noncommercial use",
+      "extDescription": "Ask about selected PDF content",
+      "PanelTitle": "GPT PDF Reader",
+      "PanelTip": "Ask about the PDF",
+      "ControlActionTitle": "GPT PDF Reader",
+      "ButtonTitle": "GPT PDF Reader",
+      "ButtonTip": "Open GPT reader"
+    }
+  }
+}
